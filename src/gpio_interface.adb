@@ -20,10 +20,9 @@ package body Gpio_Interface is
 
    procedure Configure
      (P      : Pin;
-      Cfg    : Gpio_Types.Gpio_Config;
-      Result : out Gpio_Types.Status) is
+      Cfg    : Gpio_Types.Gpio_Config) is
    begin
-      Control.Configure (P, Cfg, Result);
+      Control.Configure (P, Cfg);
    end Configure;
 
    ----------------

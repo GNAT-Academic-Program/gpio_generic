@@ -3,9 +3,8 @@ with MT;
 
 generic
    type Pin is private;
-   with procedure Driver_Configure (P      : Pin;
-                                    Cfg    : Gpio_Types.Gpio_Config;
-                                    Result : out Gpio_Types.Status);
+   with procedure Driver_Configure (P   : Pin;
+                                    Cfg : Gpio_Types.Gpio_Config);
    with procedure Driver_Set (P : Pin);
    with procedure Driver_Clr (P : Pin);
    with procedure Driver_Toggle (P : Pin);
@@ -14,8 +13,7 @@ package Gpio_Interface is
 
    procedure Configure
      (P      : Pin;
-      Cfg    : Gpio_Types.Gpio_Config;
-      Result : out Gpio_Types.Status);
+      Cfg    : Gpio_Types.Gpio_Config);
 
    procedure Set    (P : Pin);
    procedure Clr    (P : Pin);

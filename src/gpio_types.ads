@@ -1,6 +1,7 @@
 package Gpio_Types is
 
-   type Status is (Ok, Error, Unsupported);
+   GPIO_Error       : exception;  -- bad pin, bad state, internal fault
+   GPIO_Unsupported : exception;  -- valid request but hardware can't do it
 
    type Pin_Mode is (Input, Output, Alternate, Analog);
    type Pull_Resistor is (None, Pull_Up, Pull_Down);
