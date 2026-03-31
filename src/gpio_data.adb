@@ -1,9 +1,5 @@
 package body Gpio_Data is
 
-   ----------------
-   -- Data Plane --
-   ----------------
-
    procedure Set (P : Pin) is
    begin
       Driver_Set (P);
@@ -19,7 +15,7 @@ package body Gpio_Data is
       Driver_Toggle (P);
    end Toggle;
 
-   function Read (P : Pin) return Boolean is
+   function Read (P : Pin) return MT.Bit is
    begin
       return Driver_Read (P);
    end Read;

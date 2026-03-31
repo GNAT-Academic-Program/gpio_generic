@@ -1,4 +1,18 @@
+with Gpio_Control;
+with Gpio_Data;
+
 package body Gpio_Interface is
+
+   package Control is new Gpio_Control 
+      (Pin              => Pin, 
+       Driver_Configure => Driver_Configure);
+
+   package Data is new Gpio_Data
+      (Pin           => Pin, 
+       Driver_Set    => Driver_Set,
+       Driver_Clr    => Driver_Clr,
+       Driver_Toggle => Driver_Toggle,
+       Driver_Read   => Driver_Read);
 
    ----------------
    -- Control API --
@@ -31,7 +45,7 @@ package body Gpio_Interface is
       Data.Toggle (P);
    end Toggle;
 
-   function Read (P : Pin) return Boolean is
+   function Read (P : Pin) return MT.Bit is
    begin
       return Data.Read (P);
    end Read;

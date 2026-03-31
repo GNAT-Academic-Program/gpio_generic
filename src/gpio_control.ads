@@ -1,6 +1,7 @@
 with Gpio_Types;
 
 generic
+
    type Pin is private;
 
    with procedure Driver_Configure

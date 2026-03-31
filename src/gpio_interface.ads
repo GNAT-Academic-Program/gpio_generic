@@ -1,16 +1,16 @@
 with Gpio_Types;
-with Gpio_Control;
-with Gpio_Data;
+with MT;
 
 generic
    type Pin is private;
-
-   with package Control is new Gpio_Control (Pin => Pin, others => <>);
-   with package Data    is new Gpio_Data    (Pin => Pin, others => <>);
-
+   with procedure Driver_Configure (P      : Pin;
+                                    Cfg    : Gpio_Types.Gpio_Config;
+                                    Result : out Gpio_Types.Status);
+   with procedure Driver_Set (P : Pin);
+   with procedure Driver_Clr (P : Pin);
+   with procedure Driver_Toggle (P : Pin);
+   with function Driver_Read (P : Pin) return MT.Bit;
 package Gpio_Interface is
-
-   -- subtype Pin_T is Pin;
 
    procedure Configure
      (P      : Pin;
@@ -21,6 +21,6 @@ package Gpio_Interface is
    procedure Clr    (P : Pin);
    procedure Toggle (P : Pin);
 
-   function Read (P : Pin) return Boolean;
+   function Read (P : Pin) return MT.Bit;
 
 end Gpio_Interface;

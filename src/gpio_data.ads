@@ -1,3 +1,5 @@
+with MT;
+
 generic
    type Pin is private;
 
@@ -5,7 +7,7 @@ generic
    with procedure Driver_Clr (P : Pin);
    with procedure Driver_Toggle (P : Pin);
 
-   with function Driver_Read (P : Pin) return Boolean;
+   with function Driver_Read (P : Pin) return MT.Bit;
 
 package Gpio_Data is
 
@@ -13,6 +15,6 @@ package Gpio_Data is
    procedure Clr    (P : Pin);
    procedure Toggle (P : Pin);
 
-   function Read (P : Pin) return Boolean;
+   function Read (P : Pin) return MT.Bit;
 
 end Gpio_Data;
