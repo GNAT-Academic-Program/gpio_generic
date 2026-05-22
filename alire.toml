@@ -162,7 +162,7 @@ end Board;
 
 ## Design Rationale
 
-The discriminated `Gpio_Config` type ensures type safety with compile-time verification. Generic instantiation provides zero runtime overhead with no virtual dispatch. The layered architecture (generic interface → MCU driver → MCU facade → board pins) enables portability and clear separation of concerns.
+The discriminated `Gpio_Config` type ensures type safety with compile-time verification. Generic instantiation provides zero runtime overhead with no virtual dispatch. The layered architecture (generic interface -> MCU driver -> MCU facade -> board pins) enables portability and clear separation of concerns.
 
 """
 
@@ -170,4 +170,4 @@ The discriminated `Gpio_Config` type ensures type safety with compile-time verif
 machine_types = "*"
 
 [[pins]]
-machine_types = { path = "../machine_types" }
+machine_types = { url = "https://github.com/GNAT-Academic-Program/machine_types.git", branch = "main" }
